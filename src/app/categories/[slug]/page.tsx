@@ -38,6 +38,10 @@ const categories = {
 
 type CategorySlug = keyof typeof categories;
 
+export function generateStaticParams() {
+  return Object.keys(categories).map((slug) => ({ slug }));
+}
+
 export default async function CategoryPage({
   params,
 }: {

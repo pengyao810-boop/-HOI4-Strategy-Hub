@@ -4,6 +4,10 @@ import GuideToc from "./guide-toc";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+export function generateStaticParams() {
+  return guides.map(({ slug }) => ({ slug }));
+}
+
 const markdownComponents = {
   h1: ({ children }: any) => (
     <h1 className="mb-5 mt-9 text-2xl font-bold leading-snug text-white md:text-3xl">
